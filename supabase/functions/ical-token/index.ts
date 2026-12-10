@@ -20,7 +20,10 @@ Deno.serve(async (req: Request) => {
   try {
     const authHeader = req.headers.get('Authorization') || ''
     if (!authHeader) {
-      return new Response(JSON.stringify({ error: 'Não autenticado' }), { status: 401, headers: corsJson })
+      return new Response(JSON.stringify({ error: 'Não autenticado' }), {
+        status: 401,
+        headers: corsJson,
+      })
     }
 
     const supabase = createClient(
@@ -32,7 +35,10 @@ Deno.serve(async (req: Request) => {
     // Verifica quem está chamando e se é admin/gerente
     const { data: userData, error: userError } = await supabase.auth.getUser()
     if (userError || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Não autenticado' }), { status: 401, headers: corsJson })
+      return new Response(JSON.stringify({ error: 'Não autenticado' }), {
+        status: 401,
+        headers: corsJson,
+      })
     }
 
     const { data: profile, error: profileError } = await supabase

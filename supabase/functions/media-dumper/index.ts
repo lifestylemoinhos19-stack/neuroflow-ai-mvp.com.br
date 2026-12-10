@@ -46,14 +46,20 @@ Deno.serve(async (req: Request) => {
           contentType: data.type || 'image/jpeg',
           base64,
         }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
       )
     }
 
     // Default: list all active images across suites, spa_services, gallery_items, pacotes, system_settings
-    const { data: suites } = await supabase.from('suites').select('id, name, image_url, imagens_adicionais')
-    const { data: spaServices } = await supabase.from('spa_services').select('id, name, image_url, additional_images')
-    const { data: galleryItems } = await supabase.from('gallery_items').select('id, title, image_url')
+    const { data: suites } = await supabase
+      .from('suites')
+      .select('id, name, image_url, imagens_adicionais')
+    const { data: spaServices } = await supabase
+      .from('spa_services')
+      .select('id, name, image_url, additional_images')
+    const { data: galleryItems } = await supabase
+      .from('gallery_items')
+      .select('id, title, image_url')
     const { data: pacotes } = await supabase.from('pacotes').select('id, nome, image_url')
     const { data: systemSettings } = await supabase.from('system_settings').select('key, value')
 
@@ -83,7 +89,7 @@ Deno.serve(async (req: Request) => {
         pacotes,
         systemSettings,
       }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      { headers: { ...corsHeaders, 'Content-Type': 'application/json' } },
     )
   } catch (err: any) {
     return new Response(JSON.stringify({ error: err.message }), {

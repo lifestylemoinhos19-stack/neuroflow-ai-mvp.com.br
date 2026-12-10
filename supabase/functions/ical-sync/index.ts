@@ -116,9 +116,7 @@ async function syncCalendar(
   supabase: any,
   cal: any,
 ): Promise<{ ok: boolean; message: string; count: number }> {
-  const fetchUrl = cal.url.startsWith('webcal://')
-    ? 'https://' + cal.url.slice(9)
-    : cal.url
+  const fetchUrl = cal.url.startsWith('webcal://') ? 'https://' + cal.url.slice(9) : cal.url
 
   const feed = await fetch(fetchUrl, {
     headers: {

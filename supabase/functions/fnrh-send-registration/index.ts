@@ -22,8 +22,7 @@ import { createClient } from 'jsr:@supabase/supabase-js@2'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers':
-    'authorization, x-client-info, apikey, content-type',
+  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
 const FNRH_BASE: Record<string, string> = {
@@ -39,11 +38,12 @@ function json(status: number, body: unknown) {
 }
 
 /** Só dígitos (CPF, telefone, CEP etc. saem formatados no painel). */
-const digits = (s: unknown): string =>
-  String(s ?? '').replace(/\D/g, '')
+const digits = (s: unknown): string => String(s ?? '').replace(/\D/g, '')
 
 const onlyLetters = (s: unknown): string =>
-  String(s ?? '').replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' \-]/g, ' ').trim()
+  String(s ?? '')
+    .replace(/[^A-Za-zÀ-ÖØ-öø-ÿ' \-]/g, ' ')
+    .trim()
 
 /** Converte 'YYYY-MM-DD' para 'DD/MM/AAAA' (formato da API FNRH). */
 function toBrDate(iso: unknown): string {
@@ -107,8 +107,8 @@ Deno.serve(async (req) => {
     // 2) Validação ANTES de enviar: nada sai incompleto
     // --------------------------------------------------------------
     const guestRow: Record<string, any> = Array.isArray(reservation.guest)
-      ? reservation.guest[0] ?? {}
-      : reservation.guest ?? {}
+      ? (reservation.guest[0] ?? {})
+      : (reservation.guest ?? {})
 
     const hospede: HospedePayload = {
       nome: onlyLetters(`${guestRow.first_name ?? ''} ${guestRow.last_name ?? ''}`),
@@ -126,17 +126,14 @@ Deno.serve(async (req) => {
     }
 
     if (digits(hospede.cpf) === digits(hospede.documento)) {
-      faltando.push(
-        'Documento de identificação deve ser diferente do CPF (RG ou CNH)',
-      )
+      faltando.push('Documento de identificação deve ser diferente do CPF (RG ou CNH)')
       return json(422, { error: 'Dados do hóspede incompletos para a FNRH.', faltando })
     }
 
     const status = String(reservation.status || '').toLowerCase()
     if (!['confirmed', 'confirmada', 'check-in'].includes(status)) {
       return json(422, {
-        error:
-          'Só é possível enviar o registro de hóspedes de reservas confirmadas.',
+        error: 'Só é possível enviar o registro de hóspedes de reservas confirmadas.',
       })
     }
 
@@ -159,8 +156,7 @@ Deno.serve(async (req) => {
 
     if (!username || !password || !cpfSolicitante) {
       return json(500, {
-        error:
-          'Credenciais da FNRH não configuradas no servidor. Contate o suporte técnico.',
+        error: 'Credenciais da FNRH não configuradas no servidor. Contate o suporte técnico.',
       })
     }
 
@@ -272,20 +268,16 @@ Deno.serve(async (req) => {
       })
     }
 
-    const fnrhReservationId: string =
-      String((bodyReserva as any)?.id ?? reservation.id)
+    const fnrhReservationId: string = String((bodyReserva as any)?.id ?? reservation.id)
 
     // --------------------------------------------------------------
     // 6) Passo 3: envia os HÓSPEDES vinculados à reserva FNRH
     // --------------------------------------------------------------
-    const respHospedes = await fetch(
-      `${baseUrl}/reservas/${fnrhReservationId}/hospedes`,
-      {
-        method: 'POST',
-        headers: fnrhHeaders,
-        body: JSON.stringify({ hospedes: [hospede] }),
-      },
-    )
+    const respHospedes = await fetch(`${baseUrl}/reservas/${fnrhReservationId}/hospedes`, {
+      method: 'POST',
+      headers: fnrhHeaders,
+      body: JSON.stringify({ hospedes: [hospede] }),
+    })
 
     const bodyHospedes = await respHospedes.json().catch(() => ({}))
 

@@ -125,7 +125,9 @@ Deno.serve(async (req: Request) => {
         ? `${(r as any).guest.first_name || ''} ${(r as any).guest.last_name || ''}`.trim()
         : ''
       // Título claro e profissional no Google Calendar: "Reservado — <Suíte>" ou com nome caso exista
-      const title = guestName ? `Reservado — ${suiteName} (${guestName})` : `Reservado — ${suiteName}`
+      const title = guestName
+        ? `Reservado — ${suiteName} (${guestName})`
+        : `Reservado — ${suiteName}`
 
       const summary = escapeIcsText(title)
       const description = escapeIcsText(
