@@ -73,6 +73,20 @@ Deno.serve(async (req) => {
     const formatter = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
     const formattedAmount = formatter.format(totalAmount)
 
+    // FNRH: link de pré-check-in só quando a ficha já foi enviada
+    // e o governo devolveu o link — nunca mencionamos FNRH caso contrário.
+    const fnrhLink = (reservation as any).fnrh_link_pre_checkin || ''
+    const preCheckinBlock = fnrhLink
+      ? `
+          <div style="background-color:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:20px; margin-bottom:30px; text-align:center;">
+            <p style="margin:0 0 6px 0; font-size:15px; font-weight:bold; color:#166534;">Economize tempo no check-in</p>
+            <p style="margin:0 0 14px 0; font-size:14px; color:#374151;">Complete sua ficha online antes de chegar — leva menos de 2 minutos.</p>
+            <a href="${fnrhLink}" target="_blank" rel="noreferrer" style="display:inline-block; background-color:#5a7b5e; color:#ffffff; text-decoration:none; padding:12px 28px; border-radius:8px; font-weight:bold; font-size:14px;">Fazer pré-check-in</a>
+            <p style="margin:14px 0 0 0; font-size:12px; color:#6b7280; word-break:break-all;">Se o botão não funcionar, copie e cole no navegador:<br><a href="${fnrhLink}" target="_blank" rel="noreferrer" style="color:#5a7b5e; word-break:break-all;">${fnrhLink}</a></p>
+          </div>
+        `
+      : ''
+
     const subject = `Confirmação de Reserva - Provençal Spa`
 
     const htmlTemplate = `
@@ -121,9 +135,11 @@ Deno.serve(async (req) => {
               <span class="detail-label">Valor Total:</span>
               <span class="detail-value" style="font-weight: bold; color: #5a7b5e;">${formattedAmount}</span>
             </div>
-          </div>
+           </div>
+           
+          ${preCheckinBlock}
           
-          <div class="footer">
+           <div class="footer">
             <p>Se tiver alguma dúvida, não hesite em nos contatar.</p>
             <p>Provençal Spa & Hospedaria</p>
           </div>

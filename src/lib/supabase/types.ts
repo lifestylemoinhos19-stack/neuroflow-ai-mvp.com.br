@@ -1,30 +1,74 @@
 // AVOID UPDATING THIS FILE DIRECTLY. It is automatically generated.
-export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
+export type Json =
+  | string
+  | number
+  | boolean
+  | null
+  | { [key: string]: Json | undefined }
+  | Json[]
 
 export type Database = {
   // Allows to automatically instantiate createClient with right options
   // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
   __InternalSupabase: {
-    PostgrestVersion: '14.5'
+    PostgrestVersion: "14.5"
   }
   public: {
     Tables: {
+      ai_agents: {
+        Row: {
+          created_at: string | null
+          description: string | null
+          gemini_api_key: string
+          id: string
+          is_active: boolean | null
+          name: string
+          system_prompt: string
+          updated_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          description?: string | null
+          gemini_api_key: string
+          id?: string
+          is_active?: boolean | null
+          name: string
+          system_prompt: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          description?: string | null
+          gemini_api_key?: string
+          id?: string
+          is_active?: boolean | null
+          name?: string
+          system_prompt?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       anamnesis_responses: {
         Row: {
           created_at: string
           id: string
           question_key: string
           question_label: string | null
-          response_value: Json
+          response_value: NonNullable<Json>
           session_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
           question_key: string
           question_label?: string | null
-          response_value?: Json
+          response_value?: NonNullable<Json>
           session_id: string
           updated_at?: string
         }
@@ -33,17 +77,17 @@ export type Database = {
           id?: string
           question_key?: string
           question_label?: string | null
-          response_value?: Json
+          response_value?: NonNullable<Json>
           session_id?: string
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: 'anamnesis_responses_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "anamnesis_responses_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'anamnesis_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "anamnesis_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -60,6 +104,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           completed_at?: string | null
           created_at?: string
@@ -86,11 +131,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'anamnesis_sessions_profile_id_fkey'
-            columns: ['profile_id']
+            foreignKeyName: "anamnesis_sessions_profile_id_fkey"
+            columns: ["profile_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -102,6 +147,7 @@ export type Database = {
           scale_id: string
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           assessment_id: string
           id?: string
@@ -118,18 +164,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'assessment_scales_assessment_id_fkey'
-            columns: ['assessment_id']
+            foreignKeyName: "assessment_scales_assessment_id_fkey"
+            columns: ["assessment_id"]
             isOneToOne: false
-            referencedRelation: 'assessments'
-            referencedColumns: ['id']
+            referencedRelation: "assessments"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'assessment_scales_scale_id_fkey'
-            columns: ['scale_id']
+            foreignKeyName: "assessment_scales_scale_id_fkey"
+            columns: ["scale_id"]
             isOneToOne: false
-            referencedRelation: 'scales'
-            referencedColumns: ['id']
+            referencedRelation: "scales"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -141,6 +187,7 @@ export type Database = {
           profissional_id: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           id?: string
@@ -157,18 +204,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'assessments_patient_id_fkey'
-            columns: ['patient_id']
+            foreignKeyName: "assessments_patient_id_fkey"
+            columns: ["patient_id"]
             isOneToOne: false
-            referencedRelation: 'patients'
-            referencedColumns: ['id']
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'assessments_profissional_id_fkey'
-            columns: ['profissional_id']
+            foreignKeyName: "assessments_profissional_id_fkey"
+            columns: ["profissional_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -179,8 +226,8 @@ export type Database = {
           guest_id: string | null
           id: string
           interpretation: string | null
-          items: Json
-          metadata: Json
+          items: NonNullable<Json>
+          metadata: NonNullable<Json>
           observations: string | null
           patient_id: string | null
           professional_id: string | null
@@ -189,14 +236,15 @@ export type Database = {
           session_id: string | null
           total_score: number | null
         }
+        ComputedFields: never
         Insert: {
           assignment_id?: string | null
           created_at?: string
           guest_id?: string | null
           id?: string
           interpretation?: string | null
-          items?: Json
-          metadata?: Json
+          items?: NonNullable<Json>
+          metadata?: NonNullable<Json>
           observations?: string | null
           patient_id?: string | null
           professional_id?: string | null
@@ -211,8 +259,8 @@ export type Database = {
           guest_id?: string | null
           id?: string
           interpretation?: string | null
-          items?: Json
-          metadata?: Json
+          items?: NonNullable<Json>
+          metadata?: NonNullable<Json>
           observations?: string | null
           patient_id?: string | null
           professional_id?: string | null
@@ -223,32 +271,32 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'assisted_applications_assignment_id_fkey'
-            columns: ['assignment_id']
+            foreignKeyName: "assisted_applications_assignment_id_fkey"
+            columns: ["assignment_id"]
             isOneToOne: false
-            referencedRelation: 'scale_assignments'
-            referencedColumns: ['id']
+            referencedRelation: "scale_assignments"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'assisted_applications_guest_id_fkey'
-            columns: ['guest_id']
+            foreignKeyName: "assisted_applications_guest_id_fkey"
+            columns: ["guest_id"]
             isOneToOne: false
-            referencedRelation: 'guests'
-            referencedColumns: ['id']
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'assisted_applications_patient_id_fkey'
-            columns: ['patient_id']
+            foreignKeyName: "assisted_applications_patient_id_fkey"
+            columns: ["patient_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'assisted_applications_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "assisted_applications_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'anamnesis_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "anamnesis_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -262,6 +310,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           action: string
           created_at?: string
@@ -292,6 +341,7 @@ export type Database = {
           session_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           child_experience?: string | null
           created_at?: string
@@ -312,11 +362,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'beta_feedback_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "beta_feedback_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'focus_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "focus_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -335,6 +385,7 @@ export type Database = {
           session_id: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           device_id?: string | null
@@ -365,11 +416,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'calibration_logs_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "calibration_logs_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'focus_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "focus_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -379,7 +430,8 @@ export type Database = {
           check_in_date: string
           check_out_date: string
           created_at: string
-          guest_data: Json
+          diaria_especial_id: string | null
+          guest_data: NonNullable<Json>
           id: string
           spa_services: Json | null
           status: string
@@ -387,12 +439,14 @@ export type Database = {
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string | null
           check_in_date: string
           check_out_date: string
           created_at?: string
-          guest_data: Json
+          diaria_especial_id?: string | null
+          guest_data: NonNullable<Json>
           id?: string
           spa_services?: Json | null
           status?: string
@@ -405,7 +459,8 @@ export type Database = {
           check_in_date?: string
           check_out_date?: string
           created_at?: string
-          guest_data?: Json
+          diaria_especial_id?: string | null
+          guest_data?: NonNullable<Json>
           id?: string
           spa_services?: Json | null
           status?: string
@@ -415,11 +470,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'checkout_sessions_suite_id_fkey'
-            columns: ['suite_id']
+            foreignKeyName: "checkout_sessions_diaria_especial_id_fkey"
+            columns: ["diaria_especial_id"]
             isOneToOne: false
-            referencedRelation: 'suites'
-            referencedColumns: ['id']
+            referencedRelation: "diarias_especiais"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "checkout_sessions_suite_id_fkey"
+            columns: ["suite_id"]
+            isOneToOne: false
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -452,6 +514,7 @@ export type Database = {
           snap_iv_score: number | null
           system_suggestion: string | null
         }
+        ComputedFields: never
         Insert: {
           admin_edited_interpretation?: string | null
           asrs18_score?: number | null
@@ -510,11 +573,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'clinical_feedback_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "clinical_feedback_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'anamnesis_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "anamnesis_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -532,6 +595,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           code?: string | null
@@ -562,7 +626,7 @@ export type Database = {
       }
       clinical_reports: {
         Row: {
-          content: Json
+          content: NonNullable<Json>
           created_at: string
           id: string
           patient_id: string
@@ -572,8 +636,9 @@ export type Database = {
           updated_at: string
           validated_by: string | null
         }
+        ComputedFields: never
         Insert: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           patient_id: string
@@ -584,7 +649,7 @@ export type Database = {
           validated_by?: string | null
         }
         Update: {
-          content?: Json
+          content?: NonNullable<Json>
           created_at?: string
           id?: string
           patient_id?: string
@@ -596,20 +661,111 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'clinical_reports_patient_id_fkey'
-            columns: ['patient_id']
+            foreignKeyName: "clinical_reports_patient_id_fkey"
+            columns: ["patient_id"]
             isOneToOne: false
-            referencedRelation: 'patients'
-            referencedColumns: ['id']
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'clinical_reports_validated_by_fkey'
-            columns: ['validated_by']
+            foreignKeyName: "clinical_reports_validated_by_fkey"
+            columns: ["validated_by"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
+      }
+      contact_identity: {
+        Row: {
+          canonical_phone: string | null
+          created_at: string | null
+          display_name: string | null
+          id: string
+          instance_id: string
+          lid_jid: string | null
+          phone_jid: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          canonical_phone?: string | null
+          created_at?: string | null
+          display_name?: string | null
+          id?: string
+          instance_id: string
+          lid_jid?: string | null
+          phone_jid?: string | null
+          user_id: string
+        }
+        Update: {
+          canonical_phone?: string | null
+          created_at?: string | null
+          display_name?: string | null
+          id?: string
+          instance_id?: string
+          lid_jid?: string | null
+          phone_jid?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contact_identity_instance_id_fkey"
+            columns: ["instance_id"]
+            isOneToOne: false
+            referencedRelation: "user_integrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      diarias_especiais: {
+        Row: {
+          ativo: boolean
+          categoria: string | null
+          created_at: string
+          data_fim: string
+          data_inicio: string
+          id: string
+          inclui_spa: boolean
+          nome: string
+          preco: number
+          qtd_tratamentos_inclusos: number
+          slug: string
+          tratamentos_inclusos: string[]
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          ativo?: boolean
+          categoria?: string | null
+          created_at?: string
+          data_fim: string
+          data_inicio: string
+          id?: string
+          inclui_spa?: boolean
+          nome: string
+          preco: number
+          qtd_tratamentos_inclusos?: number
+          slug: string
+          tratamentos_inclusos?: string[]
+          updated_at?: string
+        }
+        Update: {
+          ativo?: boolean
+          categoria?: string | null
+          created_at?: string
+          data_fim?: string
+          data_inicio?: string
+          id?: string
+          inclui_spa?: boolean
+          nome?: string
+          preco?: number
+          qtd_tratamentos_inclusos?: number
+          slug?: string
+          tratamentos_inclusos?: string[]
+          updated_at?: string
+        }
+        Relationships: []
       }
       disponibilidade: {
         Row: {
@@ -623,6 +779,7 @@ export type Database = {
           tarifa_ajustada: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           bloqueado?: boolean
           created_at?: string
@@ -647,11 +804,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'disponibilidade_suite_id_fkey'
-            columns: ['suite_id']
+            foreignKeyName: "disponibilidade_suite_id_fkey"
+            columns: ["suite_id"]
             isOneToOne: false
-            referencedRelation: 'suites'
-            referencedColumns: ['id']
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -666,6 +823,7 @@ export type Database = {
           status: string
           subject: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -688,18 +846,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'email_logs_reservation_id_fkey'
-            columns: ['reservation_id']
+            foreignKeyName: "email_logs_reservation_id_fkey"
+            columns: ["reservation_id"]
             isOneToOne: false
-            referencedRelation: 'reservations'
-            referencedColumns: ['id']
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'email_logs_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "email_logs_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'anamnesis_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "anamnesis_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -714,6 +872,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           category: string
@@ -744,6 +903,7 @@ export type Database = {
           timestamp: string
           vrc: number | null
         }
+        ComputedFields: never
         Insert: {
           bpm?: number | null
           id?: string
@@ -760,11 +920,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'focus_biofeedback_logs_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "focus_biofeedback_logs_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'focus_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "focus_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -781,6 +941,7 @@ export type Database = {
           user_id: string | null
           vrc: number | null
         }
+        ComputedFields: never
         Insert: {
           capture_method?: string | null
           completed_at?: string | null
@@ -807,6 +968,43 @@ export type Database = {
         }
         Relationships: []
       }
+      gallery_items: {
+        Row: {
+          caption: string
+          category: string
+          created_at: string
+          display_order: number
+          featured_home: boolean
+          id: string
+          image_url: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          caption?: string
+          category?: string
+          created_at?: string
+          display_order?: number
+          featured_home?: boolean
+          id?: string
+          image_url: string
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          caption?: string
+          category?: string
+          created_at?: string
+          display_order?: number
+          featured_home?: boolean
+          id?: string
+          image_url?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       guests: {
         Row: {
           address: string | null
@@ -827,6 +1025,7 @@ export type Database = {
           tcle_accepted_at: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           birth_date?: string | null
@@ -867,13 +1066,129 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'guests_preferred_suite_id_fkey'
-            columns: ['preferred_suite_id']
+            foreignKeyName: "guests_preferred_suite_id_fkey"
+            columns: ["preferred_suite_id"]
             isOneToOne: false
-            referencedRelation: 'suites'
-            referencedColumns: ['id']
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
+      }
+      ical_external_calendars: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          last_event_count: number | null
+          last_sync_message: string | null
+          last_sync_status: string | null
+          last_synced_at: string | null
+          name: string
+          platform: string
+          suite_id: string | null
+          updated_at: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_event_count?: number | null
+          last_sync_message?: string | null
+          last_sync_status?: string | null
+          last_synced_at?: string | null
+          name: string
+          platform?: string
+          suite_id?: string | null
+          updated_at?: string
+          url: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          last_event_count?: number | null
+          last_sync_message?: string | null
+          last_sync_status?: string | null
+          last_synced_at?: string | null
+          name?: string
+          platform?: string
+          suite_id?: string | null
+          updated_at?: string
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "ical_external_calendars_suite_id_fkey"
+            columns: ["suite_id"]
+            isOneToOne: false
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ical_sync_tokens: {
+        Row: {
+          created_at: string
+          id: string
+          is_active: boolean
+          label: string
+          token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label?: string
+          token: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_active?: boolean
+          label?: string
+          token?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      import_jobs: {
+        Row: {
+          created_at: string | null
+          id: string
+          processed_items: number | null
+          status: string | null
+          total_items: number | null
+          type: string
+          updated_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          id?: string
+          processed_items?: number | null
+          status?: string | null
+          total_items?: number | null
+          type: string
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          processed_items?: number | null
+          status?: string | null
+          total_items?: number | null
+          type?: string
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       inventory_items: {
         Row: {
@@ -886,6 +1201,7 @@ export type Database = {
           unit: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -908,6 +1224,37 @@ export type Database = {
         }
         Relationships: []
       }
+      lgpd_consent_logs: {
+        Row: {
+          consent: NonNullable<Json>
+          created_at: string
+          id: string
+          page_path: string | null
+          policy_version: string | null
+          user_agent: string | null
+          visitor_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          consent: NonNullable<Json>
+          created_at?: string
+          id?: string
+          page_path?: string | null
+          policy_version?: string | null
+          user_agent?: string | null
+          visitor_id?: string | null
+        }
+        Update: {
+          consent?: NonNullable<Json>
+          created_at?: string
+          id?: string
+          page_path?: string | null
+          policy_version?: string | null
+          user_agent?: string | null
+          visitor_id?: string | null
+        }
+        Relationships: []
+      }
       ota_settings: {
         Row: {
           created_at: string
@@ -916,6 +1263,7 @@ export type Database = {
           name: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -942,6 +1290,7 @@ export type Database = {
           payload: Json | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           error_message?: string | null
@@ -969,18 +1318,19 @@ export type Database = {
           descricao: string | null
           id: string
           image_url: string | null
-          itens: Json
+          itens: NonNullable<Json>
           nome: string
           preco: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
           descricao?: string | null
           id?: string
           image_url?: string | null
-          itens?: Json
+          itens?: NonNullable<Json>
           nome: string
           preco?: number
           updated_at?: string
@@ -991,7 +1341,7 @@ export type Database = {
           descricao?: string | null
           id?: string
           image_url?: string | null
-          itens?: Json
+          itens?: NonNullable<Json>
           nome?: string
           preco?: number
           updated_at?: string
@@ -1012,6 +1362,7 @@ export type Database = {
           status: string
           valor_total: number
         }
+        ComputedFields: never
         Insert: {
           checkout_session_id?: string | null
           data_atualizacao?: string
@@ -1040,18 +1391,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'pagamentos_checkout_session_id_fkey'
-            columns: ['checkout_session_id']
+            foreignKeyName: "pagamentos_checkout_session_id_fkey"
+            columns: ["checkout_session_id"]
             isOneToOne: false
-            referencedRelation: 'checkout_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "checkout_sessions"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'pagamentos_reserva_id_fkey'
-            columns: ['reserva_id']
+            foreignKeyName: "pagamentos_reserva_id_fkey"
+            columns: ["reserva_id"]
             isOneToOne: false
-            referencedRelation: 'reservations'
-            referencedColumns: ['id']
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1070,6 +1421,7 @@ export type Database = {
           topic: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           citations?: Json | null
           content: string
@@ -1100,11 +1452,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'patient_materials_patient_id_fkey'
-            columns: ['patient_id']
+            foreignKeyName: "patient_materials_patient_id_fkey"
+            columns: ["patient_id"]
             isOneToOne: false
-            referencedRelation: 'patients'
-            referencedColumns: ['id']
+            referencedRelation: "patients"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1121,6 +1473,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_nascimento?: string | null
@@ -1147,11 +1500,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'patients_profissional_id_fkey'
-            columns: ['profissional_id']
+            foreignKeyName: "patients_profissional_id_fkey"
+            columns: ["profissional_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1171,6 +1524,7 @@ export type Database = {
           signature_url: string | null
           specialty: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           crm?: string | null
@@ -1203,11 +1557,68 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'profiles_guest_id_fkey'
-            columns: ['guest_id']
+            foreignKeyName: "profiles_guest_id_fkey"
+            columns: ["guest_id"]
             isOneToOne: false
-            referencedRelation: 'guests'
-            referencedColumns: ['id']
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      promotions: {
+        Row: {
+          category: string | null
+          created_at: string
+          description: string | null
+          discount_type: string
+          discount_value: number
+          end_date: string
+          id: string
+          is_active: boolean
+          min_nights: number | null
+          name: string
+          start_date: string
+          suite_id: string | null
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          discount_type: string
+          discount_value: number
+          end_date: string
+          id?: string
+          is_active?: boolean
+          min_nights?: number | null
+          name: string
+          start_date: string
+          suite_id?: string | null
+          updated_at?: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          description?: string | null
+          discount_type?: string
+          discount_value?: number
+          end_date?: string
+          id?: string
+          is_active?: boolean
+          min_nights?: number | null
+          name?: string
+          start_date?: string
+          suite_id?: string | null
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "promotions_suite_id_fkey"
+            columns: ["suite_id"]
+            isOneToOne: false
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1221,6 +1632,7 @@ export type Database = {
           tipo_regra: string
           valor: number | null
         }
+        ComputedFields: never
         Insert: {
           ativo?: boolean
           created_at?: string
@@ -1241,11 +1653,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'regras_reserva_suite_id_fkey'
-            columns: ['suite_id']
+            foreignKeyName: "regras_reserva_suite_id_fkey"
+            columns: ["suite_id"]
             isOneToOne: false
-            referencedRelation: 'suites'
-            referencedColumns: ['id']
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1256,27 +1668,44 @@ export type Database = {
           check_out_date: string
           commission_amount: number
           created_at: string
+          diaria_especial_id: string | null
+          diaria_especial_slug: string | null
           external_reservation_id: string | null
+          fnrh_error: string | null
+          fnrh_link_pre_checkin: string | null
+          fnrh_reservation_id: string | null
+          fnrh_sent_at: string | null
+          fnrh_status: string
           guest_id: string | null
           id: string
           notes: string | null
           paid_amount: number
+          spa_services: Json | null
           status: string
           suite_id: string | null
           total_amount: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           channel?: string
           check_in_date: string
           check_out_date: string
           commission_amount?: number
           created_at?: string
+          diaria_especial_id?: string | null
+          diaria_especial_slug?: string | null
           external_reservation_id?: string | null
+          fnrh_error?: string | null
+          fnrh_link_pre_checkin?: string | null
+          fnrh_reservation_id?: string | null
+          fnrh_sent_at?: string | null
+          fnrh_status?: string
           guest_id?: string | null
           id?: string
           notes?: string | null
           paid_amount?: number
+          spa_services?: Json | null
           status?: string
           suite_id?: string | null
           total_amount?: number
@@ -1288,11 +1717,19 @@ export type Database = {
           check_out_date?: string
           commission_amount?: number
           created_at?: string
+          diaria_especial_id?: string | null
+          diaria_especial_slug?: string | null
           external_reservation_id?: string | null
+          fnrh_error?: string | null
+          fnrh_link_pre_checkin?: string | null
+          fnrh_reservation_id?: string | null
+          fnrh_sent_at?: string | null
+          fnrh_status?: string
           guest_id?: string | null
           id?: string
           notes?: string | null
           paid_amount?: number
+          spa_services?: Json | null
           status?: string
           suite_id?: string | null
           total_amount?: number
@@ -1300,38 +1737,46 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'reservations_guest_id_fkey'
-            columns: ['guest_id']
+            foreignKeyName: "reservations_diaria_especial_id_fkey"
+            columns: ["diaria_especial_id"]
             isOneToOne: false
-            referencedRelation: 'guests'
-            referencedColumns: ['id']
+            referencedRelation: "diarias_especiais"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'reservations_suite_id_fkey'
-            columns: ['suite_id']
+            foreignKeyName: "reservations_guest_id_fkey"
+            columns: ["guest_id"]
             isOneToOne: false
-            referencedRelation: 'suites'
-            referencedColumns: ['id']
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reservations_suite_id_fkey"
+            columns: ["suite_id"]
+            isOneToOne: false
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
       responses: {
         Row: {
-          answer: Json
+          answer: NonNullable<Json>
           answered_at: string | null
           assessment_scale_id: string
           id: string
           question_id: string
         }
+        ComputedFields: never
         Insert: {
-          answer: Json
+          answer: NonNullable<Json>
           answered_at?: string | null
           assessment_scale_id: string
           id?: string
           question_id: string
         }
         Update: {
-          answer?: Json
+          answer?: NonNullable<Json>
           answered_at?: string | null
           assessment_scale_id?: string
           id?: string
@@ -1339,17 +1784,19 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'responses_assessment_scale_id_fkey'
-            columns: ['assessment_scale_id']
+            foreignKeyName: "responses_assessment_scale_id_fkey"
+            columns: ["assessment_scale_id"]
             isOneToOne: false
-            referencedRelation: 'assessment_scales'
-            referencedColumns: ['id']
+            referencedRelation: "assessment_scales"
+            referencedColumns: ["id"]
           },
         ]
       }
       reviews: {
         Row: {
           approved: boolean | null
+          avatar_url: string | null
+          city: string | null
           comment: string | null
           created_at: string
           guest_id: string | null
@@ -1357,9 +1804,13 @@ export type Database = {
           id: string
           rating: number
           reservation_id: string | null
+          suite_id: string | null
         }
+        ComputedFields: never
         Insert: {
           approved?: boolean | null
+          avatar_url?: string | null
+          city?: string | null
           comment?: string | null
           created_at?: string
           guest_id?: string | null
@@ -1367,9 +1818,12 @@ export type Database = {
           id?: string
           rating: number
           reservation_id?: string | null
+          suite_id?: string | null
         }
         Update: {
           approved?: boolean | null
+          avatar_url?: string | null
+          city?: string | null
           comment?: string | null
           created_at?: string
           guest_id?: string | null
@@ -1377,21 +1831,29 @@ export type Database = {
           id?: string
           rating?: number
           reservation_id?: string | null
+          suite_id?: string | null
         }
         Relationships: [
           {
-            foreignKeyName: 'reviews_guest_id_fkey'
-            columns: ['guest_id']
+            foreignKeyName: "reviews_guest_id_fkey"
+            columns: ["guest_id"]
             isOneToOne: false
-            referencedRelation: 'guests'
-            referencedColumns: ['id']
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'reviews_reservation_id_fkey'
-            columns: ['reservation_id']
+            foreignKeyName: "reviews_reservation_id_fkey"
+            columns: ["reservation_id"]
             isOneToOne: false
-            referencedRelation: 'reservations'
-            referencedColumns: ['id']
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "reviews_suite_id_fkey"
+            columns: ["suite_id"]
+            isOneToOne: false
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1409,6 +1871,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           assigned_at?: string
           assigned_by?: string | null
@@ -1437,25 +1900,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'scale_assignments_guest_id_fkey'
-            columns: ['guest_id']
+            foreignKeyName: "scale_assignments_guest_id_fkey"
+            columns: ["guest_id"]
             isOneToOne: false
-            referencedRelation: 'guests'
-            referencedColumns: ['id']
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'scale_assignments_patient_id_fkey'
-            columns: ['patient_id']
+            foreignKeyName: "scale_assignments_patient_id_fkey"
+            columns: ["patient_id"]
             isOneToOne: false
-            referencedRelation: 'profiles'
-            referencedColumns: ['id']
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'scale_assignments_session_id_fkey'
-            columns: ['session_id']
+            foreignKeyName: "scale_assignments_session_id_fkey"
+            columns: ["session_id"]
             isOneToOne: false
-            referencedRelation: 'anamnesis_sessions'
-            referencedColumns: ['id']
+            referencedRelation: "anamnesis_sessions"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1470,6 +1933,7 @@ export type Database = {
           pontuacao_min: number | null
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           formato?: string | null
@@ -1502,6 +1966,7 @@ export type Database = {
           ip_address: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           details?: Json | null
@@ -1522,12 +1987,47 @@ export type Database = {
         }
         Relationships: []
       }
+      site_content: {
+        Row: {
+          category: string
+          created_at: string
+          description: string | null
+          id: string
+          key: string
+          title: string
+          updated_at: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          key: string
+          title: string
+          updated_at?: string
+          value: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string | null
+          id?: string
+          key?: string
+          title?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
       spa_appointments: {
         Row: {
           appointment_date: string
           created_at: string
           end_time: string
           guest_id: string | null
+          horario: unknown
           id: string
           preferences: string | null
           service_id: string | null
@@ -1536,11 +2036,13 @@ export type Database = {
           therapist_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           appointment_date: string
           created_at?: string
           end_time: string
           guest_id?: string | null
+          horario?: never
           id?: string
           preferences?: string | null
           service_id?: string | null
@@ -1554,6 +2056,7 @@ export type Database = {
           created_at?: string
           end_time?: string
           guest_id?: string | null
+          horario?: never
           id?: string
           preferences?: string | null
           service_id?: string | null
@@ -1564,25 +2067,25 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'spa_appointments_guest_id_fkey'
-            columns: ['guest_id']
+            foreignKeyName: "spa_appointments_guest_id_fkey"
+            columns: ["guest_id"]
             isOneToOne: false
-            referencedRelation: 'guests'
-            referencedColumns: ['id']
+            referencedRelation: "guests"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'spa_appointments_service_id_fkey'
-            columns: ['service_id']
+            foreignKeyName: "spa_appointments_service_id_fkey"
+            columns: ["service_id"]
             isOneToOne: false
-            referencedRelation: 'spa_services'
-            referencedColumns: ['id']
+            referencedRelation: "spa_services"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'spa_appointments_therapist_id_fkey'
-            columns: ['therapist_id']
+            foreignKeyName: "spa_appointments_therapist_id_fkey"
+            columns: ["therapist_id"]
             isOneToOne: false
-            referencedRelation: 'therapists'
-            referencedColumns: ['id']
+            referencedRelation: "therapists"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1594,6 +2097,7 @@ export type Database = {
           quantity_used: number
           service_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1610,18 +2114,18 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'spa_service_consumables_item_id_fkey'
-            columns: ['item_id']
+            foreignKeyName: "spa_service_consumables_item_id_fkey"
+            columns: ["item_id"]
             isOneToOne: false
-            referencedRelation: 'inventory_items'
-            referencedColumns: ['id']
+            referencedRelation: "inventory_items"
+            referencedColumns: ["id"]
           },
           {
-            foreignKeyName: 'spa_service_consumables_service_id_fkey'
-            columns: ['service_id']
+            foreignKeyName: "spa_service_consumables_service_id_fkey"
+            columns: ["service_id"]
             isOneToOne: false
-            referencedRelation: 'spa_services'
-            referencedColumns: ['id']
+            referencedRelation: "spa_services"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1631,19 +2135,24 @@ export type Database = {
           category: string
           created_at: string
           description: string | null
+          display_order: number
           duration_minutes: number
+          featured: boolean
           id: string
           image_url: string | null
           name: string
           price: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           additional_images?: string[] | null
           category: string
           created_at?: string
           description?: string | null
+          display_order?: number
           duration_minutes: number
+          featured?: boolean
           id?: string
           image_url?: string | null
           name: string
@@ -1655,7 +2164,9 @@ export type Database = {
           category?: string
           created_at?: string
           description?: string | null
+          display_order?: number
           duration_minutes?: number
+          featured?: boolean
           id?: string
           image_url?: string | null
           name?: string
@@ -1678,6 +2189,7 @@ export type Database = {
           scenario_name: string | null
           test_tag: string | null
         }
+        ComputedFields: never
         Insert: {
           actual_output?: Json | null
           created_at?: string
@@ -1723,6 +2235,7 @@ export type Database = {
           status: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           amenidades?: string[] | null
           andar?: number | null
@@ -1762,19 +2275,20 @@ export type Database = {
           id: string
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           id?: string
           key: string
           updated_at?: string
-          value: Json
+          value: NonNullable<Json>
         }
         Update: {
           id?: string
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -1790,6 +2304,7 @@ export type Database = {
           type: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -1825,6 +2340,7 @@ export type Database = {
           suite_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data_fim: string
@@ -1847,11 +2363,11 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'tarifas_suite_id_fkey'
-            columns: ['suite_id']
+            foreignKeyName: "tarifas_suite_id_fkey"
+            columns: ["suite_id"]
             isOneToOne: false
-            referencedRelation: 'suites'
-            referencedColumns: ['id']
+            referencedRelation: "suites"
+            referencedColumns: ["id"]
           },
         ]
       }
@@ -1864,6 +2380,7 @@ export type Database = {
           specialty: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -1895,6 +2412,7 @@ export type Database = {
           reservation_id: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           amount?: number
           created_at?: string
@@ -1921,13 +2439,53 @@ export type Database = {
         }
         Relationships: [
           {
-            foreignKeyName: 'transactions_reservation_id_fkey'
-            columns: ['reservation_id']
+            foreignKeyName: "transactions_reservation_id_fkey"
+            columns: ["reservation_id"]
             isOneToOne: false
-            referencedRelation: 'reservations'
-            referencedColumns: ['id']
+            referencedRelation: "reservations"
+            referencedColumns: ["id"]
           },
         ]
+      }
+      user_integrations: {
+        Row: {
+          created_at: string | null
+          evolution_api_key: string | null
+          evolution_api_url: string | null
+          id: string
+          instance_name: string | null
+          is_setup_completed: boolean
+          is_webhook_enabled: boolean
+          status: string | null
+          updated_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          evolution_api_key?: string | null
+          evolution_api_url?: string | null
+          id?: string
+          instance_name?: string | null
+          is_setup_completed?: boolean
+          is_webhook_enabled?: boolean
+          status?: string | null
+          updated_at?: string | null
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          evolution_api_key?: string | null
+          evolution_api_url?: string | null
+          id?: string
+          instance_name?: string | null
+          is_setup_completed?: boolean
+          is_webhook_enabled?: boolean
+          status?: string | null
+          updated_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
       }
       user_onboarding: {
         Row: {
@@ -1939,6 +2497,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1968,6 +2527,7 @@ export type Database = {
           processado: boolean | null
           tipo_evento: string | null
         }
+        ComputedFields: never
         Insert: {
           data_recebimento?: string
           id?: string
@@ -1986,12 +2546,127 @@ export type Database = {
         }
         Relationships: []
       }
+      whatsapp_contacts: {
+        Row: {
+          ai_agent_id: string | null
+          ai_analysis_summary: string | null
+          classification: string | null
+          created_at: string | null
+          id: string
+          last_message_at: string | null
+          phone_number: string | null
+          pipeline_stage: string | null
+          profile_picture_url: string | null
+          push_name: string | null
+          remote_jid: string
+          score: number | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_agent_id?: string | null
+          ai_analysis_summary?: string | null
+          classification?: string | null
+          created_at?: string | null
+          id?: string
+          last_message_at?: string | null
+          phone_number?: string | null
+          pipeline_stage?: string | null
+          profile_picture_url?: string | null
+          push_name?: string | null
+          remote_jid: string
+          score?: number | null
+          user_id: string
+        }
+        Update: {
+          ai_agent_id?: string | null
+          ai_analysis_summary?: string | null
+          classification?: string | null
+          created_at?: string | null
+          id?: string
+          last_message_at?: string | null
+          phone_number?: string | null
+          pipeline_stage?: string | null
+          profile_picture_url?: string | null
+          push_name?: string | null
+          remote_jid?: string
+          score?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_contacts_ai_agent_id_fkey"
+            columns: ["ai_agent_id"]
+            isOneToOne: false
+            referencedRelation: "ai_agents"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      whatsapp_messages: {
+        Row: {
+          contact_id: string | null
+          created_at: string | null
+          from_me: boolean | null
+          id: string
+          message_id: string
+          raw: Json | null
+          text: string | null
+          timestamp: string | null
+          type: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          contact_id?: string | null
+          created_at?: string | null
+          from_me?: boolean | null
+          id?: string
+          message_id: string
+          raw?: Json | null
+          text?: string | null
+          timestamp?: string | null
+          type?: string | null
+          user_id: string
+        }
+        Update: {
+          contact_id?: string | null
+          created_at?: string | null
+          from_me?: boolean | null
+          id?: string
+          message_id?: string
+          raw?: Json | null
+          text?: string | null
+          timestamp?: string | null
+          type?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "whatsapp_messages_contact_id_fkey"
+            columns: ["contact_id"]
+            isOneToOne: false
+            referencedRelation: "whatsapp_contacts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
       accept_guest_tcle: { Args: { p_guest_id: string }; Returns: boolean }
+      calculate_booking_total: {
+        Args: {
+          p_check_in: string
+          p_check_out: string
+          p_diaria_especial?: string
+          p_spa_service_ids?: string[]
+          p_suite_id: string
+        }
+        Returns: Json
+      }
       can_patient_access_response: {
         Args: { p_assessment_scale_id: string }
         Returns: boolean
@@ -2000,7 +2675,10 @@ export type Database = {
         Args: { p_assessment_scale_id: string }
         Returns: boolean
       }
-      cleanup_unauthorized_data: { Args: never; Returns: Json }
+      cleanup_unauthorized_data: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
       complete_assignment: {
         Args: { p_assignment_id: string }
         Returns: boolean
@@ -2040,14 +2718,14 @@ export type Database = {
         }[]
       }
       get_clinical_prevalence_stats: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           condition_name: string
           patient_count: number
           total_evaluated: number
         }[]
       }
-      get_encryption_key: { Args: never; Returns: string }
+      get_encryption_key: { Args: Record<PropertyKey, never>; Returns: string }
       get_guest_assessment_results: {
         Args: { p_guest_id: string }
         Returns: {
@@ -2093,6 +2771,12 @@ export type Database = {
           tcle_accepted_at: string
         }[]
       }
+      get_occupied_suites: {
+        Args: { p_check_in: string; p_check_out: string }
+        Returns: {
+          suite_id: string
+        }[]
+      }
       get_session_responses_decrypted: {
         Args: { p_session_id: string }
         Returns: {
@@ -2118,8 +2802,23 @@ export type Database = {
           status: string
         }[]
       }
-      get_user_guest_id: { Args: never; Returns: string }
-      get_user_role: { Args: never; Returns: string }
+      get_spa_booked_slots: {
+        Args: { p_date: string }
+        Returns: {
+          end_time: string
+          start_time: string
+          therapist_id: string
+        }[]
+      }
+      get_suite_availability: {
+        Args: { p_check_in: string; p_check_out: string }
+        Returns: {
+          d: string
+          suite_id: string
+        }[]
+      }
+      get_user_guest_id: { Args: Record<PropertyKey, never>; Returns: string }
+      get_user_role: { Args: Record<PropertyKey, never>; Returns: string }
       identify_guest_public: {
         Args: {
           p_address: string
@@ -2163,7 +2862,7 @@ export type Database = {
         Returns: boolean
       }
       list_guests_admin: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           birth_date: string
           created_at: string
@@ -2174,6 +2873,14 @@ export type Database = {
           last_name: string
           phone: string
         }[]
+      }
+      merge_whatsapp_contacts: {
+        Args: {
+          p_primary_contact_id: string
+          p_secondary_contact_ids: string[]
+          p_user_id: string
+        }
+        Returns: undefined
       }
       upsert_guest_document_admin: {
         Args: { p_document: string; p_guest_id: string }
@@ -2189,31 +2896,33 @@ export type Database = {
   }
 }
 
-type DatabaseWithoutInternals = Omit<Database, '__InternalSupabase'>
+type DatabaseWithoutInternals = Omit<Database, "__InternalSupabase">
 
-type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, 'public'>]
+type DefaultSchema = DatabaseWithoutInternals[Extract<keyof Database, "public">]
 
 export type Tables<
   DefaultSchemaTableNameOrOptions extends
-    | keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
+    | keyof (DefaultSchema["Tables"] & DefaultSchema["Views"])
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])
-    : never = never,
+    ? keyof (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+        DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'] &
-      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Views'])[TableName] extends {
+  ? (DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"] &
+      DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Views"])[TableName] extends {
       Row: infer R
     }
     ? R
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema['Tables'] & DefaultSchema['Views'])
-    ? (DefaultSchema['Tables'] & DefaultSchema['Views'])[DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])
+    ? (DefaultSchema["Tables"] &
+        DefaultSchema["Views"])[DefaultSchemaTableNameOrOptions] extends {
         Row: infer R
       }
       ? R
@@ -2222,23 +2931,23 @@ export type Tables<
 
 export type TablesInsert<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Insert: infer I
     }
     ? I
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Insert: infer I
       }
       ? I
@@ -2247,23 +2956,23 @@ export type TablesInsert<
 
 export type TablesUpdate<
   DefaultSchemaTableNameOrOptions extends
-    | keyof DefaultSchema['Tables']
+    | keyof DefaultSchema["Tables"]
     | { schema: keyof DatabaseWithoutInternals },
-  TableName extends DefaultSchemaTableNameOrOptions extends {
+  TableName extends (DefaultSchemaTableNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"]
+    : never) = never,
 > = DefaultSchemaTableNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions['schema']]['Tables'][TableName] extends {
+  ? DatabaseWithoutInternals[DefaultSchemaTableNameOrOptions["schema"]]["Tables"][TableName] extends {
       Update: infer U
     }
     ? U
     : never
-  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema['Tables']
-    ? DefaultSchema['Tables'][DefaultSchemaTableNameOrOptions] extends {
+  : DefaultSchemaTableNameOrOptions extends keyof DefaultSchema["Tables"]
+    ? DefaultSchema["Tables"][DefaultSchemaTableNameOrOptions] extends {
         Update: infer U
       }
       ? U
@@ -2272,36 +2981,36 @@ export type TablesUpdate<
 
 export type Enums<
   DefaultSchemaEnumNameOrOptions extends
-    | keyof DefaultSchema['Enums']
+    | keyof DefaultSchema["Enums"]
     | { schema: keyof DatabaseWithoutInternals },
-  EnumName extends DefaultSchemaEnumNameOrOptions extends {
+  EnumName extends (DefaultSchemaEnumNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"]
+    : never) = never,
 > = DefaultSchemaEnumNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions['schema']]['Enums'][EnumName]
-  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema['Enums']
-    ? DefaultSchema['Enums'][DefaultSchemaEnumNameOrOptions]
+  ? DatabaseWithoutInternals[DefaultSchemaEnumNameOrOptions["schema"]]["Enums"][EnumName]
+  : DefaultSchemaEnumNameOrOptions extends keyof DefaultSchema["Enums"]
+    ? DefaultSchema["Enums"][DefaultSchemaEnumNameOrOptions]
     : never
 
 export type CompositeTypes<
   PublicCompositeTypeNameOrOptions extends
-    | keyof DefaultSchema['CompositeTypes']
+    | keyof DefaultSchema["CompositeTypes"]
     | { schema: keyof DatabaseWithoutInternals },
-  CompositeTypeName extends PublicCompositeTypeNameOrOptions extends {
+  CompositeTypeName extends (PublicCompositeTypeNameOrOptions extends {
     schema: keyof DatabaseWithoutInternals
   }
-    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes']
-    : never = never,
+    ? keyof DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"]
+    : never) = never,
 > = PublicCompositeTypeNameOrOptions extends {
   schema: keyof DatabaseWithoutInternals
 }
-  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions['schema']]['CompositeTypes'][CompositeTypeName]
-  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema['CompositeTypes']
-    ? DefaultSchema['CompositeTypes'][PublicCompositeTypeNameOrOptions]
+  ? DatabaseWithoutInternals[PublicCompositeTypeNameOrOptions["schema"]]["CompositeTypes"][CompositeTypeName]
+  : PublicCompositeTypeNameOrOptions extends keyof DefaultSchema["CompositeTypes"]
+    ? DefaultSchema["CompositeTypes"][PublicCompositeTypeNameOrOptions]
     : never
 
 export const Constants = {
@@ -2309,3 +3018,4 @@ export const Constants = {
     Enums: {},
   },
 } as const
+

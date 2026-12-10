@@ -99,6 +99,7 @@ Deno.serve(async (req: Request) => {
                 paid_amount: status === 'approved' ? mpData.transaction_amount : 0,
                 channel: session.channel || 'Direto',
                 external_reservation_id: session.id,
+                spa_services: session.spa_services || [],
               })
               .select()
               .single()
