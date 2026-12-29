@@ -4,7 +4,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Button } from '@/components/ui/button'
-import { History as HistoryIcon, ArrowRight, TrendingUp } from 'lucide-react'
+import {
+  History as HistoryIcon,
+  ArrowRight,
+  TrendingUp,
+  AlertCircle,
+  RotateCcw,
+} from 'lucide-react'
 import { getUserSessions, SessionWithRisk } from '@/services/sessions'
 import {
   LineChart,
@@ -20,13 +26,27 @@ import { cn } from '@/lib/utils'
 export default function History() {
   const [sessions, setSessions] = useState<SessionWithRisk[]>([])
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    getUserSessions().then((data) => {
-      setSessions(data)
-      setLoading(false)
-    })
-  }, [])
+    let active = true
+    setLoading(true)
+    setError(false)
+    getUserSessions()
+      .then((data) => {
+        if (active) setSessions(data)
+      })
+      .catch(() => {
+        if (active) setError(true)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [attempt])
 
   const riskBadge = (level: string | null) => {
     if (!level) return <span className="text-slate-400 text-xs">—</span>
@@ -136,6 +156,21 @@ export default function History() {
               {[1, 2, 3].map((i) => (
                 <Skeleton key={i} className="h-16 w-full" />
               ))}
+            </div>
+          ) : error ? (
+            <div role="alert" className="text-center py-12">
+              <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-3" aria-hidden="true" />
+              <p className="text-slate-600 mb-4">
+                Não foi possível carregar o histórico. Tente novamente.
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => setAttempt((n) => n + 1)}
+                className="focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <RotateCcw className="h-4 w-4 mr-2" aria-hidden="true" />
+                Tentar novamente
+              </Button>
             </div>
           ) : sessions.length === 0 ? (
             <div className="text-center py-12">
