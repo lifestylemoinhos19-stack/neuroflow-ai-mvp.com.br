@@ -8,13 +8,6 @@ export const api = {
       }
       throw new Error('Credenciais inválidas')
     },
-    verifyMfa: async (code: string) => {
-      await new Promise((resolve) => setTimeout(resolve, 600))
-      if (code === '123456') {
-        return { success: true }
-      }
-      throw new Error('Código inválido')
-    },
   },
   data: {
     getDashboardMetrics: async () => {

@@ -69,7 +69,7 @@ export default function MFA() {
               Verificação em 2 Etapas
             </CardTitle>
             <CardDescription className="text-slate-400">
-              Digite o código de 6 dígitos do seu autenticador. (Dica: 123456)
+              Digite o código de 6 dígitos do seu autenticador.
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-col items-center space-y-6">

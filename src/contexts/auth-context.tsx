@@ -260,9 +260,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const verifyMfa = async (code: string) => {
-    await new Promise((resolve) => setTimeout(resolve, 600))
-    if (code !== '123456') {
-      throw new Error('Código inválido. Dica: use 123456')
+    // A validação do código é feita pelo Supabase Auth (fator TOTP verificado da conta).
+    const { data: factors, error: factorsError } = await supabase.auth.mfa.listFactors()
+    if (factorsError) throw new Error(factorsError.message)
+    const totp = factors?.totp?.find((factor) => factor.status === 'verified')
+    if (!totp) {
+      throw new Error('Nenhum autenticador configurado para esta conta.')
+    }
+    const { error } = await supabase.auth.mfa.challengeAndVerify({ factorId: totp.id, code })
+    if (error) {
+      throw new Error('Código inválido. Tente novamente.')
     }
     setIsMfaVerified(true)
     localStorage.setItem('neuroflow_mfa_verified', 'true')

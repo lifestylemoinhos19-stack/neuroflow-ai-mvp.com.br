@@ -88,7 +88,7 @@ export default function Login() {
         } else {
           toast({
             title: 'Autenticação em duas etapas necessária',
-            description: 'Verifique seu dispositivo. (Dica: 123456)',
+            description: 'Verifique seu dispositivo.',
           })
         }
       }
