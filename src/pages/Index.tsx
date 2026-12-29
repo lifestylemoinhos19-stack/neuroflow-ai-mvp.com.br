@@ -1,7 +1,18 @@
 import { useEffect, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
 import { api } from '@/lib/api'
-import { Brain, HeartPulse, Zap, Moon, Activity, Plus, Sparkles, HelpCircle } from 'lucide-react'
+import {
+  Brain,
+  HeartPulse,
+  Zap,
+  Moon,
+  Activity,
+  Plus,
+  Sparkles,
+  HelpCircle,
+  AlertCircle,
+  RotateCcw,
+} from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import {
   LineChart,
@@ -20,12 +31,34 @@ import { useNavigate } from 'react-router-dom'
 
 export default function Index() {
   const [data, setData] = useState<any>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
   const [showGuide, setShowGuide] = useState(false)
   const [showConsent, setShowConsent] = useState(false)
   const navigate = useNavigate()
 
   useEffect(() => {
-    api.data.getDashboardMetrics().then(setData)
+    let active = true
+    setLoading(true)
+    setError(false)
+    api.data
+      .getDashboardMetrics()
+      .then((metrics) => {
+        if (active) setData(metrics)
+      })
+      .catch(() => {
+        if (active) setError(true)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [attempt])
+
+  useEffect(() => {
     if (!localStorage.getItem('neuroflow_clinician_guide_seen')) {
       setShowGuide(true)
     }
@@ -55,14 +88,34 @@ export default function Index() {
   }
 
   if (!data) {
-    return (
-      <div className="space-y-6">
-        <Skeleton className="h-[200px] w-full rounded-2xl" />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {[1, 2, 3, 4].map((i) => (
-            <Skeleton key={i} className="h-32 rounded-2xl" />
-          ))}
+    if (loading) {
+      return (
+        <div className="space-y-6">
+          <Skeleton className="h-[200px] w-full rounded-2xl" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            {[1, 2, 3, 4].map((i) => (
+              <Skeleton key={i} className="h-32 rounded-2xl" />
+            ))}
+          </div>
         </div>
+      )
+    }
+    return (
+      <div role="alert" className="text-center py-16 space-y-4">
+        <AlertCircle className="h-8 w-8 text-red-500 mx-auto" aria-hidden="true" />
+        <p className="text-slate-600">
+          {error
+            ? 'Não foi possível carregar o painel. Tente novamente.'
+            : 'Nenhum dado disponível no momento.'}
+        </p>
+        <Button
+          variant="outline"
+          onClick={() => setAttempt((n) => n + 1)}
+          className="focus-visible:ring-2 focus-visible:ring-primary"
+        >
+          <RotateCcw className="h-4 w-4 mr-2" aria-hidden="true" />
+          Tentar novamente
+        </Button>
       </div>
     )
   }
