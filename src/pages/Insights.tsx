@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card'
+import { Button } from '@/components/ui/button'
 import { api } from '@/lib/api'
-import { Brain } from 'lucide-react'
+import { AlertCircle, Brain, RotateCcw } from 'lucide-react'
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer } from 'recharts'
 import {
   ChartContainer,
@@ -14,10 +15,29 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export default function Insights() {
   const [data, setData] = useState<any>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(false)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
-    api.data.getInsights().then(setData)
-  }, [])
+    let active = true
+    setLoading(true)
+    setError(false)
+    api.data
+      .getInsights()
+      .then((result) => {
+        if (active) setData(result)
+      })
+      .catch(() => {
+        if (active) setError(true)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [attempt])
 
   const chartConfig = {
     focus: { label: 'Foco', color: 'hsl(var(--chart-1))' },
@@ -42,8 +62,23 @@ export default function Insights() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          {!data ? (
+          {loading ? (
             <Skeleton className="h-[350px] w-full" />
+          ) : error ? (
+            <div role="alert" className="text-center py-12">
+              <AlertCircle className="h-8 w-8 text-red-500 mx-auto mb-3" aria-hidden="true" />
+              <p className="text-slate-600 mb-4">
+                Não foi possível carregar as análises. Tente novamente.
+              </p>
+              <Button
+                variant="outline"
+                onClick={() => setAttempt((n) => n + 1)}
+                className="focus-visible:ring-2 focus-visible:ring-primary"
+              >
+                <RotateCcw className="h-4 w-4 mr-2" aria-hidden="true" />
+                Tentar novamente
+              </Button>
+            </div>
           ) : (
             <div className="h-[350px] w-full mt-4">
               <ChartContainer config={chartConfig} className="h-full w-full">
